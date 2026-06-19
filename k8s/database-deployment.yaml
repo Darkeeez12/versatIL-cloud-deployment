@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: versatil-database
+  labels:
+    app: versatil-database
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: versatil-database
+  template:
+    metadata:
+      labels:
+        app: versatil-database
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:15-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              value: "postgres"
+            - name: POSTGRES_PASSWORD
+              value: "12345678"
+            - name: POSTGRES_DB
+              value: "versatilDB"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: versatil-frontend
+  labels:
+    app: versatil-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: versatil-frontend
+  template:
+    metadata:
+      labels:
+        app: versatil-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: 2702360145versatilacr.azurecr.io/frontend:v1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+              name: http
+          env:
+            - name: VITE_API_URL
+              value: "/api"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"

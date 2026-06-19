@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: versatil-frontend-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: versatil-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
